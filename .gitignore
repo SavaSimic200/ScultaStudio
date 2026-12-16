@@ -1,0 +1,16 @@
+﻿node_modules/
+dist/
+
+.env
+.env.*
+!.env.example
+
+*.log
+npm-debug.log*
+
+test-model.glb
+*.bak
+README.backup.md
+
+.DS_Store
+Thumbs.db

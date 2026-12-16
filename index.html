@@ -1,0 +1,415 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sculta Studio</title>
+</head>
+<body>
+    <div class="app-shell">
+
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon">S</div>
+                <div>
+                    <strong>SCULTA STUDIO</strong>
+                    <span>3D MODELING WORKSPACE</span>
+                </div>
+            </div>
+
+            <div class="header-controls">
+
+                <div class="language-control">
+                    <label for="languageSelect" class="sr-only">
+                        Language
+                    </label>
+
+                    <select id="languageSelect" class="language-select">
+                        <option value="en">English</option>
+                        <option value="sr">Srpski</option>
+                    </select>
+                </div>
+
+                <div class="top-status">
+                    <span class="status-dot"></span>
+                    <span data-i18n="engineReady">ENGINE READY</span>
+                </div>
+
+            </div>
+        </header>
+
+        <main class="workspace">
+
+            <aside class="sidebar">
+
+                <div class="section-heading">
+                    <span data-i18n="commandEditor">01 / COMMAND EDITOR</span>
+                    <span>SCULTA</span>
+                </div>
+
+                <label for="commandInput" data-i18n="commandLabel">
+                    3D Model Commands
+                </label>
+
+                <textarea
+                    id="commandInput"
+                    spellcheck="false"
+                >part = box(2, 2, 1)</textarea>
+
+                <p class="hint" data-i18n="commandHint">
+                    Enter Sculta commands to create or modify geometry.
+                    Press Ctrl + Enter to generate.
+                </p>
+
+                <button
+                    id="generateButton"
+                    class="primary-button"
+                    data-i18n="generateModel"
+                >
+                    GENERATE 3D MODEL
+                </button>
+
+                <label for="exportFormat" data-i18n="exportFormat">
+                    Export Format
+                </label>
+
+                <select id="exportFormat" class="format-select">
+                    <option value="glb">GLB (.glb)</option>
+                    <option value="stl">STL (.stl)</option>
+                    <option value="obj">OBJ (.obj)</option>
+                    <option value="3mf">3MF (.3mf)</option>
+                    <option value="step">STEP (.step)</option>
+                    <option value="stp">STP (.stp)</option>
+                    <option value="png">PNG (.png)</option>
+                    <option value="svg">SVG (.svg)</option>
+                </select>
+
+                <button
+                    id="downloadButton"
+                    class="secondary-button"
+                    disabled
+                    data-i18n="saveModel"
+                >
+                    SAVE MODEL
+                </button>
+
+                <div class="examples">
+
+                    <div class="section-heading">
+                        <span data-i18n="commandExamples">
+                            COMMAND EXAMPLES
+                        </span>
+                    </div>
+
+                    <button
+                        class="example-button"
+                        data-command="part = box(2, 2, 1)"
+                        data-i18n="cuboid"
+                    >
+                        Cuboid
+                    </button>
+
+                    <button
+                        class="example-button"
+                        data-command="part = sphere(1)"
+                        data-i18n="sphere"
+                    >
+                        Sphere
+                    </button>
+
+                    <button
+                        class="example-button"
+                        data-command="part = cyl(1, 2)"
+                        data-i18n="cylinder"
+                    >
+                        Cylinder
+                    </button>
+
+                </div>
+
+                <!-- PARTS MANAGER -->
+                <section class="parts-manager">
+
+                    <div class="parts-manager-heading">
+                        <span data-i18n="partsManager">
+                            PARTS MANAGER
+                        </span>
+
+                        <span id="partsCount" class="parts-count">0</span>
+                    </div>
+
+                    <div id="partsList" class="parts-list">
+
+                        <p class="parts-empty" data-i18n="noParts">
+                            No parts generated yet.
+                        </p>
+
+                    </div>
+
+                    <div id="partDetails" class="part-details" hidden>
+
+                        <div
+                            class="part-details-title"
+                            id="partDetailsTitle"
+                        >
+                            Part details
+                        </div>
+
+                        <div class="part-detail-row">
+                            <span data-i18n="dimensions">
+                                Dimensions
+                            </span>
+
+                            <strong id="partDimensions">-</strong>
+                        </div>
+
+                        <div class="part-detail-row">
+                            <span data-i18n="volume">
+                                Volume
+                            </span>
+
+                            <strong id="partVolume">-</strong>
+                        </div>
+
+                        <div class="part-detail-row">
+                            <span data-i18n="surfaceArea">
+                                Surface Area
+                            </span>
+
+                            <strong id="partSurfaceArea">-</strong>
+                        </div>
+
+                        <div class="part-detail-row">
+                            <span data-i18n="geometryStatus">
+                                Geometry
+                            </span>
+
+                            <strong id="partGeometryStatus">-</strong>
+                        </div>
+                        <div class="part-move-controls">
+
+                            <div class="part-move-heading" data-i18n="movePartTitle">
+                                MOVE SELECTED PART
+                            </div>
+
+                            <div class="part-move-inputs">
+
+                                <label>
+                                    X
+                                    <input id="movePartX" type="number" step="any" value="0">
+                                </label>
+
+                                <label>
+                                    Y
+                                    <input id="movePartY" type="number" step="any" value="0">
+                                </label>
+
+                                <label>
+                                    Z
+                                    <input id="movePartZ" type="number" step="any" value="0">
+                                </label>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                id="movePartButton"
+                                class="primary-button"
+                                data-i18n="movePartButton"
+                            >
+                                APPLY MOVE
+                            </button>
+
+                            <p class="parts-empty" data-i18n="movePartHint">
+                                Values represent movement offsets in the current model units.
+                            </p>
+
+</div>
+                    </div>
+
+                </section>
+                <!-- END PARTS MANAGER -->
+
+                <div class="sidebar-footer" data-i18n="sidebarFooter">
+                    SCULTA ENGINE · LOCAL WORKSPACE
+                </div>
+
+            </aside>
+
+            <section class="viewer-panel">
+
+                <div class="viewer-toolbar">
+
+                    <span data-i18n="viewportTitle">
+                        02 / 3D VIEWPORT
+                    </span>
+
+                    <button
+                        id="resetViewButton"
+                        data-i18n="resetView"
+                    >
+                        RESET VIEW
+                    </button>
+
+                </div>
+
+                <div id="viewport" class="viewport">
+
+                    <div id="emptyState" class="empty-state">
+
+                        <div class="empty-icon">◇</div>
+
+                        <strong data-i18n="workspaceTitle">
+                            3D WORKSPACE
+                        </strong>
+
+                        <span data-i18n="workspaceHint">
+                            Generate a model to display it here.
+                        </span>
+
+                    </div>
+
+                    <!-- CAMERA PANEL -->
+                    <div class="capture-controls">
+
+                        <div class="capture-top-row">
+
+                            <button
+                                id="captureButton"
+                                class="capture-button capture-camera-button"
+                                disabled
+                                title="Save model image"
+                                aria-label="Save model image"
+                                data-i18n-title="saveModelImage"
+                                data-i18n-aria="saveModelImage"
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    width="22"
+                                    height="22"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M14 4H10L8 7H4C2.9 7 2 7.9 2 9V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V9C22 7.9 21.1 7 20 7H16L14 4Z"/>
+
+                                    <circle cx="12" cy="14" r="4"/>
+                                </svg>
+
+                                <span data-i18n="takePhoto">
+                                    TAKE PHOTO
+                                </span>
+
+                            </button>
+
+                            <div class="capture-option capture-resolution-option">
+
+                                <label
+                                    for="captureResolution"
+                                    data-i18n="imageResolution"
+                                >
+                                    Image Resolution
+                                </label>
+
+                                <select
+                                    id="captureResolution"
+                                    class="format-select"
+                                >
+                                    <option value="1080">
+                                        Full HD – 1080p
+                                    </option>
+
+                                    <option value="2k">
+                                        2K – 2560 × 1440
+                                    </option>
+
+                                    <option value="4k">
+                                        4K – 3840 × 2160
+                                    </option>
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="capture-option capture-background-option">
+
+                            <label
+                                for="captureBackground"
+                                data-i18n="imageBackground"
+                            >
+                                Image Background
+                            </label>
+
+                            <select
+                                id="captureBackground"
+                                class="format-select"
+                            >
+                                <option
+                                    value="dark"
+                                    data-i18n="darkBackground"
+                                >
+                                    Dark
+                                </option>
+
+                                <option
+                                    value="white"
+                                    data-i18n="whiteBackground"
+                                >
+                                    White
+                                </option>
+
+                                <option
+                                    value="transparent"
+                                    data-i18n="transparentBackground"
+                                >
+                                    Transparent
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <label class="capture-checkbox">
+
+                            <input
+                                type="checkbox"
+                                id="hideGrid"
+                            >
+
+                            <span data-i18n="hideGrid">
+                                Hide Grid
+                            </span>
+
+                        </label>
+
+                    </div>
+                    <!-- END CAMERA PANEL -->
+
+                </div>
+
+                <div class="viewer-footer">
+
+                    <span id="status" data-i18n="readyStatus">
+                        Ready to generate.
+                    </span>
+
+                    <span data-i18n="viewportControls">
+                        ROTATE · ZOOM · PAN
+                    </span>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
